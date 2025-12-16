@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <script>
+            const form = document.querySelector('.contact-us form');
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('name')?.value.trim();
+      const email = document.getElementById('email')?.value.trim();
+      const msg = document.getElementById('message')?.value.trim();
+      if (validateForm(name, email, msg)) {
+        console.log('Form:', { name, email, msg });
+        showNotification(Thank you, ${name}! Message sent.);
+        form.reset();
+      }
+    });
+  }
+        </script>
+
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Poppins;
+}
+:root{
+    --main: #000000;
+    --bg: #ffffff;
+    --dark-red: #4e0b00; 
+    --medium-red: #8b0700;
+    --light-yellow: #fddf74;
+    --accent-brown: #c79d6d;
+    --cream-brown:#e9c9a2;
+    --gold: #f1d34c;
+    --orange: rgb(154, 87, 0); 
+    --cream: #cdbfaedf;
+    --text-dark: rgb(0, 0, 0); 
+    --text-light: white;
+} 
+body{
+    background: rgb(0, 0, 0);
+    color: var(--text-light);
+    line-height: 2;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+    margin: 0;
+}
+.contact-follow-wrapper{
+    background-color: #fddf74;
+    padding: 2rem;
+    border-radius: 40px;
+    box-shadow: 0 4px 8px var(--gold);
+    width: 80%;
+    max-width: 500px;
+}
+.message-form h2{
+    text-align: center;
+    color:#000000;
+    margin-bottom: 5rem;
+}
+.contact-us {
+    margin-top: 10rem;
+    margin-bottom: 10rem;
+}
+.contact-us label{
+    display: block;
+    margin-bottom: 1.5rem;
+    color:#000000;
+}
+.contact-us input{
+    width: 50%;
+    padding: 1rem;
+    border: 1px solid #000000;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+.contact-us input:focus{
+    outline: none;
+    border-color:#000000;
+}
+
+button{
+    width: 50%;
+    padding: 0.75rem;
+    background-color: rgb(0, 0, 0);
+    border: none;
+    border-radius: 4px;
+    color: whitesmoke;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+button:hover{
+    background-color: #f1d34c;
+}
+        </style>
+
+    </head>
+    <body>
+        <div class="contact-follow-wrapper">
+        <section id="contact" class="contact-us">
+             <form action="#" method="post" class="message-form"></form>
+            <h2>Feedback</h2>
+            <div class="text-box">
+                 <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="text-box">
+                 <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="text-box">
+                <label for="message">Message:</label>
+                <input type="text" id="message" name="message" required></input>
+            </div>
+            <div class="text-box">
+                  <button type="submit">Send Message</button>
+            </div>
+            </form>
+        </section>
+    </body>
+</html>
